@@ -3,14 +3,12 @@ import { useNavigate, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CookieBanner from '../components/CookieBanner';
-import { useLanguage } from '../lib/i18n';
 import { ShieldCheck, AlertCircle, CheckCircle2, Lock } from 'lucide-react';
 
 // Módulo Mestre de Autenticação Google OAuth do Ecossistema HelpUS (@shared/googleAuth)
 import { useGoogleAuth, GoogleLoginButton } from '@shared/googleAuth/index.js';
 
 export default function Login() {
-  const { t } = useLanguage();
   const [isCaptchaVerified, setIsCaptchaVerified] = useState(false);
   const [captchaError, setCaptchaError] = useState('');
   const [successNotice, setSuccessNotice] = useState(false);
@@ -27,7 +25,7 @@ export default function Login() {
         if (!parsed?.email) {
           localStorage.removeItem('usuario');
         }
-      } catch (e) {
+      } catch {
         localStorage.removeItem('usuario');
       }
     }
@@ -35,12 +33,9 @@ export default function Login() {
 
   // Hook Mestre de Autenticação Google OAuth (@shared/googleAuth - Padrão Kaline Modas & Ecossistema HelpUS)
   const {
-    user,
-    isAuthenticated,
     isLoading,
     error: authError,
     login,
-    logout,
     clearError
   } = useGoogleAuth({
     storageKey: 'publicarte_google_auth_user',

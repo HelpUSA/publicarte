@@ -4,7 +4,6 @@ import { ShieldCheck, Cookie, X, Check, FileText } from 'lucide-react';
 
 export default function CookieBanner() {
   const [accepted, setAccepted] = useState(true); // default true to hide until check
-  const [showDetails, setShowDetails] = useState(false);
 
   useEffect(() => {
     const consent = localStorage.getItem('publicarte_cookie_consent');

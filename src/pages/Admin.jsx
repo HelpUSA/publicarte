@@ -193,7 +193,7 @@ export default function Admin() {
   });
 
   const [novoOrcamento, setNovoOrcamento] = useState({ cliente: '', contato: '', itemDesc: '', itemValor: '', maoDeObra: '' });
-  const [orcamentoModal, setOrcamentoModal] = useState(null);
+  const [, setOrcamentoModal] = useState(null);
 
   // State: Frente de Caixa (PDV)
   const [pdvClienteSelect, setPdvClienteSelect] = useState('Cliente Balcão');

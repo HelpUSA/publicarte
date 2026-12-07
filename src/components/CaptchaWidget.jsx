@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, RotateCw, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
 
-export default function CaptchaWidget({ onVerify, verified, errorMsg }) {
+export default function CaptchaWidget({ onVerify, errorMsg }) {
   const [num1, setNum1] = useState(0);
   const [num2, setNum2] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');

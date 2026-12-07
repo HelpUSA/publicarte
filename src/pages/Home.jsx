@@ -8,7 +8,6 @@ import BrandGrid from '../components/BrandGrid';
 import WhatsAppButton from '../components/WhatsAppButton';
 import CartModal from '../components/CartModal';
 import ItemCustomModal from '../components/ItemCustomModal';
-import { supabase } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
 import { Link } from 'react-router-dom';
 import { Calculator, ArrowRight, ShoppingBag, Sparkles } from 'lucide-react';
@@ -25,7 +24,7 @@ export default function Home() {
     try {
       const saved = localStorage.getItem('publicarte_cart');
       return saved ? JSON.parse(saved) : [];
-    } catch (e) {
+    } catch {
       return [];
     }
   });
@@ -73,7 +72,9 @@ export default function Home() {
       setProdutos(baseList);
       try {
         localStorage.setItem('publicarte_produtos', JSON.stringify(baseList));
-      } catch (e) {}
+      } catch {
+        // ignore storage error
+      }
     };
 
     fetchProdutos();
@@ -83,7 +84,9 @@ export default function Home() {
   useEffect(() => {
     try {
       localStorage.setItem('publicarte_cart', JSON.stringify(cart));
-    } catch (e) {}
+    } catch {
+      // ignore storage error
+    }
   }, [cart]);
 
   const formatarPreco = (preco) => {

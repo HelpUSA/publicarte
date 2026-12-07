@@ -1,5 +1,5 @@
 // src/lib/i18n.js
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export const translations = {
   pt: {

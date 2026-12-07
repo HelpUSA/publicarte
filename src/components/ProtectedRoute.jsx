@@ -7,7 +7,7 @@ export default function ProtectedRoute({ children }) {
 
   try {
     usuario = usuarioRaw ? JSON.parse(usuarioRaw) : null;
-  } catch (e) {
+  } catch {
     usuario = null;
   }
 
